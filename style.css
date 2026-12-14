@@ -1,0 +1,679 @@
+
+/* ==========================================================
+   OS ALGORITHM SIMULATOR
+   FINAL PREMIUM DARK THEME
+   ========================================================== */
+
+
+/* ==========================================================
+   1. THEME VARIABLES
+   ========================================================== */
+
+:root {
+    --background: #0b1020;
+    --surface: #121c30;
+    --surface-light: #192944;
+    --surface-purple: #25204c;
+
+    --border: #30415e;
+
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --cyan: #67e8f9;
+}
+
+
+/* ==========================================================
+   2. MAIN APPLICATION BACKGROUND
+   ========================================================== */
+
+.stApp {
+    background:
+        radial-gradient(
+            ellipse at 10% 0%,
+            rgba(59, 130, 246, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(139, 92, 246, 0.10),
+            transparent 35%
+        ),
+        var(--background);
+
+    color: var(--text);
+}
+
+.block-container {
+    max-width: 1450px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+
+/* ==========================================================
+   3. SIDEBAR DESIGN
+   ========================================================== */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #101a30,
+        #0b1222
+    );
+
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] > div {
+    padding-top: 1.8rem;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #ffffff !important;
+}
+
+
+/* Sidebar branding */
+
+.sidebar-brand {
+    padding: 10px 0 20px 0;
+}
+
+.sidebar-logo {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.sidebar-title {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -0.7px;
+    white-space: nowrap;
+    line-height: 1.3;
+}
+
+.sidebar-subtitle {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+
+/* Sidebar navigation */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 8px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(96, 165, 250, 0.12);
+    border-color: rgba(96, 165, 250, 0.3);
+}
+
+
+/* Sidebar text */
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #cbd5e1;
+}
+
+
+/* ==========================================================
+   4. TYPOGRAPHY
+   ========================================================== */
+
+h1 {
+    color: #ffffff !important;
+    font-size: 2.7rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+h2 {
+    color: #f8fafc !important;
+    font-size: 1.9rem !important;
+    font-weight: 700 !important;
+}
+
+h3 {
+    color: #e2e8f0 !important;
+    font-weight: 650 !important;
+}
+
+p,
+label,
+li {
+    color: #cbd5e1;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--muted) !important;
+}
+
+
+/* ==========================================================
+   5. DIVIDERS
+   ========================================================== */
+
+hr {
+    border-color: var(--border) !important;
+    opacity: 0.8;
+}
+
+
+/* ==========================================================
+   6. METRIC CARDS
+   ========================================================== */
+
+[data-testid="stMetric"] {
+    background: linear-gradient(
+        145deg,
+        #1a2740,
+        #131d31
+    );
+
+    border: 1px solid #304363;
+    border-radius: 16px;
+
+    padding: 22px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+    transition: transform 0.2s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    border-color: #647cf4;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #aebed4 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--cyan) !important;
+    font-weight: 800 !important;
+}
+
+
+/* ==========================================================
+   7. BUTTONS
+   ========================================================== */
+
+.stButton > button {
+    background: linear-gradient(
+        100deg,
+        #4169e1,
+        #7954d9
+    );
+
+    color: #ffffff !important;
+
+    border: none;
+    border-radius: 11px;
+
+    padding: 0.7rem 1.4rem;
+
+    font-weight: 700;
+    min-height: 44px;
+
+    box-shadow: 0 5px 16px rgba(79, 70, 229, 0.2);
+
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(
+        100deg,
+        #5684f4,
+        #9168ed
+    );
+
+    border: none;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35);
+}
+
+.stButton > button:focus {
+    outline: 2px solid var(--cyan);
+}
+
+
+/* ==========================================================
+   8. INPUT FIELDS
+   ========================================================== */
+
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    background: #111b30 !important;
+    color: #f8fafc !important;
+
+    border: 1px solid #354764 !important;
+    border-radius: 10px !important;
+
+    min-height: 45px;
+}
+
+.stTextInput input:focus,
+.stNumberInput input:focus,
+.stTextArea textarea:focus {
+    border-color: #7c8cff !important;
+    box-shadow: 0 0 0 2px rgba(124, 140, 255, 0.15);
+}
+
+
+/* ==========================================================
+   9. RADIO BUTTONS AND SELECT BOXES
+   ========================================================== */
+
+.stRadio [role="radiogroup"] {
+    gap: 12px;
+}
+
+.stRadio label,
+.stSelectbox label {
+    color: #e2e8f0 !important;
+}
+
+.stSelectbox div[data-baseweb="select"] > div {
+    background: #111b30;
+    border-color: #354764;
+    color: #f8fafc;
+    border-radius: 10px;
+}
+
+
+/* ==========================================================
+   10. EXPANDERS
+   ========================================================== */
+
+[data-testid="stExpander"] {
+    background: #141f34;
+    border: 1px solid #30415e;
+    border-radius: 13px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+[data-testid="stExpander"] summary {
+    color: #f1f5f9 !important;
+    font-weight: 650;
+}
+
+
+/* ==========================================================
+   11. DATA TABLES
+   ========================================================== */
+
+[data-testid="stDataFrame"] {
+    background: #131e32;
+    border: 1px solid #30415e;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   12. CHARTS
+   ========================================================== */
+
+[data-testid="stVegaLiteChart"],
+[data-testid="stArrowVegaLiteChart"] {
+    background: #141f34;
+    border: 1px solid #30415e;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.stPlotlyChart {
+    border-radius: 12px;
+}
+
+
+/* ==========================================================
+   13. ALERTS
+   ========================================================== */
+
+[data-testid="stAlert"] {
+    border-radius: 12px;
+    border: 1px solid #334766;
+}
+
+
+/* ==========================================================
+   14. HERO BANNER
+   ========================================================== */
+
+.hero-banner {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(124, 92, 255, 0.35),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #172b50,
+            #25204c,
+            #171b35
+        );
+
+    border: 1px solid #3c4b78;
+    border-radius: 22px;
+
+    padding: 42px 38px;
+    margin: 12px 0 35px 0;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.hero-banner h1 {
+    font-size: 2.5rem !important;
+    margin: 18px 0 !important;
+    color: #ffffff !important;
+    line-height: 1.25;
+}
+
+.hero-banner p {
+    font-size: 1.05rem;
+    color: #cbd5e1;
+    max-width: 780px;
+    line-height: 1.8;
+}
+
+.hero-tag {
+    display: inline-block;
+
+    background: rgba(96, 165, 250, 0.15);
+    color: #93c5fd;
+
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: 20px;
+
+    padding: 7px 14px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.hero-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+
+    margin-top: 28px;
+
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+
+/* ==========================================================
+   15. DASHBOARD STATISTICS
+   ========================================================== */
+
+.stat-card {
+    background: linear-gradient(
+        145deg,
+        #192944,
+        #121c30
+    );
+
+    border: 1px solid #334969;
+    border-radius: 15px;
+
+    padding: 20px;
+    min-height: 145px;
+
+    transition: all 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #818cf8;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.stat-icon {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    color: #67e8f9;
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: #aebed4;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   16. MODULE CARDS
+   ========================================================== */
+
+.module-card {
+    min-height: 285px;
+
+    padding: 28px;
+
+    border-radius: 17px;
+    border: 1px solid #39496d;
+
+    margin: 10px 0;
+
+    transition: all 0.25s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.memory-card {
+    background: linear-gradient(
+        145deg,
+        #192f50,
+        #17233d
+    );
+}
+
+.disk-card {
+    background: linear-gradient(
+        145deg,
+        #30254f,
+        #1d2040
+    );
+}
+
+.module-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.module-tag {
+    color: #93c5fd;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.module-card h2 {
+    color: #ffffff !important;
+
+    font-size: 25px !important;
+
+    margin-top: 10px;
+}
+
+.module-card p {
+    color: #cbd5e1;
+
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   17. ALGORITHM TAGS
+   ========================================================== */
+
+.algorithm-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 9px;
+    margin: 20px 0;
+}
+
+.algorithm-list span {
+    background: rgba(96, 165, 250, 0.15);
+
+    border: 1px solid rgba(96, 165, 250, 0.3);
+
+    color: #bfdbfe;
+
+    border-radius: 8px;
+
+    padding: 7px 13px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   18. MODULE FOOTER
+   ========================================================== */
+
+.module-footer {
+    border-top: 1px solid rgba(203, 213, 225, 0.2);
+
+    padding-top: 15px;
+    margin-top: 15px;
+
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+
+/* ==========================================================
+   19. DASHBOARD FOOTER
+   ========================================================== */
+
+.dashboard-footer {
+    text-align: center;
+
+    padding: 28px 10px;
+    margin-top: 25px;
+
+    border-top: 1px solid #293754;
+}
+
+.dashboard-footer p {
+    color: #93c5fd;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.dashboard-footer span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+/* ==========================================================
+   20. TOP HEADER
+   ========================================================== */
+
+[data-testid="stHeader"] {
+    background: rgba(11, 16, 32, 0.85);
+}
+
+
+/* ==========================================================
+   21. HIDE DEFAULT STREAMLIT FOOTER
+   ========================================================== */
+
+footer {
+    visibility: hidden;
+}
+
+
+/* ==========================================================
+   22. RESPONSIVE DESIGN
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .hero-banner {
+        padding: 25px 20px;
+    }
+
+    .hero-banner h1 {
+        font-size: 1.8rem !important;
+    }
+
+    .module-card {
+        min-height: auto;
+    }
+
+    .stat-card {
+        min-height: 120px;
+        padding: 15px;
+    }
+
+    .sidebar-title {
+        font-size: 20px;
+    }
+
+    .hero-bottom {
+        gap: 12px;
+    }
+}
